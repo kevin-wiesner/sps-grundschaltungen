@@ -34,16 +34,16 @@ Der Timer wird vom Licht selbst gestartet: `IN := Licht`. Solange das Licht an i
 
 ---
 
-## Prüfprotokoll
+## Testplan
 
-| Nr. | Testfall | Erwartetes Verhalten | Ergebnis |
-|---:|---|---|:--:|
-| 1 | `Taster` kurz TRUE | `Licht` geht an | |
-| 2 | Nach 5 s | `Licht` geht von selbst aus | |
-| 3 | `Taster` erneut TRUE | `Licht` geht wieder an, volle 5 s | |
-| 4 | `Taster` während der Laufzeit erneut TRUE | siehe Bekannte Vereinfachungen | |
-| 5 | `Taster` dauerhaft TRUE | `Licht` bleibt an, Timer schaltet nicht durch | |
-| 6 | Kaltstart | `Licht` FALSE, `T1.ET` = 0 | |
+| Nr. | Testfall | Erwartetes Verhalten |
+|---:|---|---|
+| 1 | `Taster` kurz TRUE | `Licht` geht an |
+| 2 | Nach 5 s | `Licht` geht von selbst aus |
+| 3 | `Taster` erneut TRUE | `Licht` geht wieder an, volle 5 s |
+| 4 | `Taster` während der Laufzeit erneut TRUE | siehe Bekannte Vereinfachungen |
+| 5 | `Taster` dauerhaft TRUE | `Licht` geht etwa alle 5 s für genau einen Zyklus aus und sofort wieder an (siehe Bekannte Vereinfachungen) |
+| 6 | Kaltstart | `Licht` FALSE, `T1.ET` = 0 |
 
 ---
 
@@ -53,7 +53,7 @@ Der Timer wird vom Licht selbst gestartet: `IN := Licht`. Solange das Licht an i
 
 **Kein Vorwarnen.** Übliche Treppenhausautomaten blinken kurz vor dem Abschalten, damit man nicht im Dunkeln steht.
 
-**Dauerbetrieb blockiert das Abschalten.** Bleibt der Taster gedrückt, wird `Licht` in jedem Zyklus neu gesetzt und die Abschaltung überschrieben.
+**Dauerdruck schaltet kurz aus.** Bleibt der Taster gedrückt, setzt `IF T1.Q` das Licht nach 5 s für einen Zyklus auf FALSE, weil die Abschaltung im Programm *nach* dem Einschalten steht. Im nächsten Zyklus ist `T1` zurückgesetzt und der gedrückte Taster schaltet sofort wieder ein. Ergebnis: etwa alle 5 s ein Aus für die Dauer eines SPS-Zyklus — an einer Lampe kaum sichtbar, ein Schütz fällt dabei eventuell gar nicht ab. Eine reale Steuerung würde auf die Tasterflanke (`R_TRIG`) reagieren.
 
 **Kein Entprellen.** An echter Hardware prellt ein Taster; hier wird jeder Zyklus als gültiger Zustand gewertet.
 
@@ -61,4 +61,4 @@ Der Timer wird vom Licht selbst gestartet: `IN := Licht`. Solange das Licht an i
 
 ## Hintergrund
 
-Übungsprojekt zum Umgang mit dem `TON`-Baustein. Dasselbe Muster — Timer startet sich aus dem eigenen Ergebnis, `T1.Q` löst den nächsten Schritt aus — trägt auch die Phasensteuerung der [Ampelsteuerung](../ampel).
+Übungsprojekt zum Umgang mit dem `TON`-Baustein. Dasselbe Muster — Timer startet sich aus dem eigenen Ergebnis, `T1.Q` löst den nächsten Schritt aus — trägt auch die Phasensteuerung der [Ampelsteuerung](https://github.com/kevin-wiesner/ampelsteuerung).

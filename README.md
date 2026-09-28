@@ -1,6 +1,6 @@
 # SPS-Grundschaltungen (Structured Text)
 
-Zwei Grundschaltungen der Steuerungstechnik, umgesetzt in **Structured Text nach IEC 61131-3** mit dem OpenPLC Editor. Jede mit eigenem README, Signalliste und Prüfprotokoll.
+Zwei Grundschaltungen der Steuerungstechnik, umgesetzt in **Structured Text nach IEC 61131-3** mit dem OpenPLC Editor. Jede mit eigenem README, Signalliste und Testplan.
 
 | Projekt | Inhalt | Kernbaustein |
 |---|---|---|
@@ -11,7 +11,7 @@ Beide sind bewusst klein: Es sind die zwei Muster, aus denen größere Steuerung
 
 ## Ausführen
 
-Projektordner im OpenPLC Editor öffnen, kompilieren, Simulation starten, Variablen in den Debugger holen. Die Testfälle stehen im jeweiligen Prüfprotokoll.
+Projektordner im OpenPLC Editor öffnen, kompilieren, Simulation starten, Variablen in den Debugger holen. Die Testfälle stehen im jeweiligen Testplan.
 
 ## Hintergrund
 

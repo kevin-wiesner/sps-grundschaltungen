@@ -8,11 +8,11 @@ PROGRAM main
 (* Treppenlicht: Taster startet Licht, geht nach 5s automatisch aus *)
 T1(IN := Licht, PT := T#5s);
 
-IF Taster then
-    Licht := True;
+IF Taster THEN
+    Licht := TRUE;
 END_IF;
 
-IF T1.Q then       
+IF T1.Q THEN
     Licht := FALSE;
 END_IF;
 

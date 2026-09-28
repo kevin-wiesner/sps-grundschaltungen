@@ -32,15 +32,15 @@ Eine Zeile, drei Eigenschaften:
 
 ---
 
-## Prüfprotokoll
+## Testplan
 
-| Nr. | Testfall | Erwartetes Verhalten | Ergebnis |
-|---:|---|---|:--:|
-| 1 | `Start` kurz TRUE, dann FALSE | `Motor` bleibt TRUE | |
-| 2 | `Stop` TRUE | `Motor` wird FALSE | |
-| 3 | `Stop` wieder FALSE | `Motor` bleibt FALSE, kein Selbstanlauf | |
-| 4 | `Start` und `Stop` gleichzeitig TRUE | `Motor` bleibt FALSE (Ausschaltvorrang) | |
-| 5 | Kaltstart | `Motor` FALSE | |
+| Nr. | Testfall | Erwartetes Verhalten |
+|---:|---|---|
+| 1 | `Start` kurz TRUE, dann FALSE | `Motor` bleibt TRUE |
+| 2 | `Stop` TRUE | `Motor` wird FALSE |
+| 3 | `Stop` wieder FALSE | `Motor` bleibt FALSE, kein Selbstanlauf |
+| 4 | `Start` und `Stop` gleichzeitig TRUE | `Motor` bleibt FALSE (Ausschaltvorrang) |
+| 5 | Kaltstart | `Motor` FALSE |
 
 Testfall 3 ist der wichtigste: **kein selbsttätiger Wiederanlauf**. Eine Anlage, die nach dem Loslassen des Not-Halts von allein wieder anläuft, ist gefährlich.
 
@@ -48,4 +48,4 @@ Testfall 3 ist der wichtigste: **kein selbsttätiger Wiederanlauf**. Eine Anlage
 
 ## Hintergrund
 
-Übungsprojekt. Dieselbe Schaltung steckt in fast jeder Anlagensteuerung — auch in der [Fließbandsteuerung](../) als Freigabe des Bandmotors, und in der LOGO!-Stern-Dreieck-Schaltung als Halteglied für das Netzschütz.
+Übungsprojekt. Dieselbe Schaltung steckt in fast jeder Anlagensteuerung — etwa als Freigabe eines Bandmotors oder in der Stern-Dreieck-Schaltung für die Selbsthaltung des Netzschützes.
