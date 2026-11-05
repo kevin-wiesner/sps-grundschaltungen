@@ -49,11 +49,11 @@ Der Timer wird vom Licht selbst gestartet: `IN := Licht`. Solange das Licht an i
 
 ## Bekannte Vereinfachungen
 
-**Kein Nachtriggern.** Ein zweiter Tastendruck während der Laufzeit verlängert die Zeit nicht — der Timer läuft weiter, weil `IN` durchgehend TRUE bleibt und `TON` nur auf die steigende Flanke von `IN` reagiert. Ein echtes Treppenhauslicht startet die Zeit bei jedem Druck neu.
+**Kein Nachtriggern.** Ein zweiter Tastendruck während der Laufzeit verlängert die Zeit nicht. Der Timer läuft weiter, weil `IN` durchgehend TRUE bleibt und `TON` nur auf die steigende Flanke von `IN` reagiert. Ein echtes Treppenhauslicht startet die Zeit bei jedem Druck neu.
 
 **Kein Vorwarnen.** Übliche Treppenhausautomaten blinken kurz vor dem Abschalten, damit man nicht im Dunkeln steht.
 
-**Dauerdruck schaltet kurz aus.** Bleibt der Taster gedrückt, setzt `IF T1.Q` das Licht nach 5 s für einen Zyklus auf FALSE, weil die Abschaltung im Programm *nach* dem Einschalten steht. Im nächsten Zyklus ist `T1` zurückgesetzt und der gedrückte Taster schaltet sofort wieder ein. Ergebnis: etwa alle 5 s ein Aus für die Dauer eines SPS-Zyklus — an einer Lampe kaum sichtbar, ein Schütz fällt dabei eventuell gar nicht ab. Eine reale Steuerung würde auf die Tasterflanke (`R_TRIG`) reagieren.
+**Dauerdruck schaltet kurz aus.** Bleibt der Taster gedrückt, setzt `IF T1.Q` das Licht nach 5 s für einen Zyklus auf FALSE, weil die Abschaltung im Programm *nach* dem Einschalten steht. Im nächsten Zyklus ist `T1` zurückgesetzt und der gedrückte Taster schaltet sofort wieder ein. Ergebnis: etwa alle 5 s ein Aus für die Dauer eines SPS-Zyklus. An einer Lampe ist das kaum sichtbar, ein Schütz fällt dabei eventuell gar nicht ab. Eine reale Steuerung würde auf die Tasterflanke (`R_TRIG`) reagieren.
 
 **Kein Entprellen.** An echter Hardware prellt ein Taster; hier wird jeder Zyklus als gültiger Zustand gewertet.
 
@@ -61,4 +61,4 @@ Der Timer wird vom Licht selbst gestartet: `IN := Licht`. Solange das Licht an i
 
 ## Hintergrund
 
-Übungsprojekt zum Umgang mit dem `TON`-Baustein. Dasselbe Muster — Timer startet sich aus dem eigenen Ergebnis, `T1.Q` löst den nächsten Schritt aus — trägt auch die Phasensteuerung der [Ampelsteuerung](https://github.com/kevin-wiesner/ampelsteuerung).
+Übungsprojekt zum Umgang mit dem `TON`-Baustein. Die [Ampelsteuerung](https://github.com/kevin-wiesner/ampelsteuerung) nutzt denselben Baustein für ihre Phasen, dort mit Selbstreset über `IN := NOT T1.Q`.
