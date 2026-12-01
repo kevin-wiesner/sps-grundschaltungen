@@ -26,6 +26,15 @@
         "globalVariables": []
       }
     },
-    "libraries": []
+    "libraries": [],
+    "debugVariables": {
+      "pous": {
+        "main": [
+          "Taster",
+          "Licht",
+          "Ein"
+        ]
+      }
+    }
   }
 }
