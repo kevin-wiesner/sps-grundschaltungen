@@ -40,5 +40,5 @@ An echter Hardware: `Taster` auf `%IX0.0`, `Licht` auf `%QX0.0`. Prellt der Tast
 | 2 | `Taster` kurz TRUE | `Licht` geht an |
 | 3 | Nach 4 s | `Licht` geht für 0,3 s aus, dann wieder an |
 | 4 | Nach 5 s | `Licht` aus |
-| 5 | `Taster` nach 3 s erneut kurz TRUE | Zeit beginnt neu, Licht bleibt bis 5 s nach dem zweiten Druck an |
+| 5 | `Taster` nach 3 s erneut kurz TRUE | Zeit beginnt neu, Licht bleibt bis 5 s nach dem zweiten Druck an (Vorwarnung 4 s nach dem zweiten Druck) |
 | 6 | `Taster` dauerhaft TRUE | Licht 5 s an (mit Vorwarnung), dann aus, kein erneutes Einschalten |
